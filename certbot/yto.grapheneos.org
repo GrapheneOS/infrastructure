@@ -1,5 +1,5 @@
 certbot certonly --webroot --webroot-path /srv/certbot --max-log-backups 0 --no-eff-email \
-    --key-type ecdsa --reuse-key --required-profile shortlived \
+    --key-type ecdsa --elliptic-curve=secp384r1 --reuse-key --required-profile shortlived \
     --deploy-hook "systemctl reload nginx" \
     --cert-name grapheneos.org \
     -d grapheneos.org \
@@ -26,7 +26,7 @@ certbot certonly --webroot --webroot-path /srv/certbot --max-log-backups 0 --no-
     -d www.vanadium.app
 
 certbot certonly --webroot --webroot-path /srv/certbot --max-log-backups 0 --no-eff-email \
-    --key-type ecdsa --reuse-key --required-profile shortlived \
+    --key-type ecdsa --elliptic-curve=secp384r1 --reuse-key --required-profile shortlived \
     --deploy-hook "systemctl reload nginx" \
     --cert-name grapheneos.network \
     -d grapheneos.network \
@@ -48,7 +48,7 @@ certbot certonly --webroot --webroot-path /srv/certbot --max-log-backups 0 --no-
     -d dl.vanadium.app
 
 certbot certonly --webroot --webroot-path /srv/certbot --max-log-backups 0 --no-eff-email \
-    --key-type ecdsa --reuse-key --required-profile shortlived \
+    --key-type ecdsa --elliptic-curve=secp384r1 --reuse-key --required-profile shortlived \
     --deploy-hook "systemctl reload nginx" \
     --cert-name supl.grapheneos.org \
     -d supl.grapheneos.org
@@ -60,7 +60,7 @@ certbot certonly --webroot --webroot-path /srv/certbot --max-log-backups 0 --no-
     -d supl.grapheneos.org
 
 certbot certonly --webroot --webroot-path /srv/certbot --max-log-backups 0 --no-eff-email \
-    --key-type ecdsa --reuse-key --required-profile shortlived \
+    --key-type ecdsa --elliptic-curve=secp384r1 --reuse-key --required-profile shortlived \
     --deploy-hook "systemctl reload nginx" \
     --cert-name releases.grapheneos.org \
     -d releases.grapheneos.org \
@@ -69,7 +69,7 @@ certbot certonly --webroot --webroot-path /srv/certbot --max-log-backups 0 --no-
     -d www.seamlessupdate.app
 
 certbot certonly --webroot --webroot-path /srv/certbot --max-log-backups 0 --no-eff-email \
-    --key-type ecdsa --reuse-key --required-profile shortlived \
+    --key-type ecdsa --elliptic-curve=secp384r1 --reuse-key --required-profile shortlived \
     --deploy-hook "systemctl reload nginx" \
     --cert-name nominatim.grapheneos.org \
     -d nominatim.grapheneos.org
