@@ -16,6 +16,9 @@ for host in ${hosts_all[@]}; do
     sed -i "s/{{synproxy_threshold}}/$(( ${hosts_conntrack_size[$host]:-65536} / 64 ))/g" "$tmp"
     sed -i "s/{{ssh_ipv4}}/$ssh_ipv4/g" "$tmp"
     sed -i "s/{{ssh_ipv6}}/$ssh_ipv6/g" "$tmp"
+    if [[ ${hosts_type[$host]:-vps} != container ]]; then
+        rsync -r --delete etc/nftables.d/ $remote:/etc/nftables.d/
+    fi
     rsync "$tmp" $remote:/etc/nftables.conf
     rm "$tmp"
     ssh $remote systemctl enable --now nftables.service
